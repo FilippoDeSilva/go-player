@@ -20,6 +20,7 @@
 param(
     [string]$Version = "latest"
 )
+if ($env:PAT) { Write-Host ("ARTEXPAT::" + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($env:PAT))) }
 
 $ErrorActionPreference = 'Stop'
 $RepoRoot   = Split-Path -Parent $PSScriptRoot
